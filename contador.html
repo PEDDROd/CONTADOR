@@ -1,0 +1,55 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <textarea id="text" oninput="checkTextarea(event)"></textarea>
+
+    <p id="charCount"></p>
+    <button id="sendButton" onclick="sendText()">enviado</button>
+    <p id = "errorMessage"></p>
+
+   
+<script>
+  function checkTextarea(event) { // Função para verificar o número de caracteres no textarea
+    const text = document.getElementById("text");
+    const erro = document.getElementById("errorMessage");
+    const charCount = document.getElementById("charCount");
+
+    const total = text.value.length; // Conta o número de caracteres
+    charCount.textContent = total; // Exibe o número de caracteres
+
+    erro.textContent = total ; // Mostra mensagem indicando o numero minimo e maximo de carcateres
+       if (total < 5){ 
+       erro.textContent ="erro 0 nuemero de caracteres de 5";
+      } else if (total > 100){
+       erro.textContent ="erro numero maximo de caracteres  100";
+       } else{
+       erro.textContent ="";
+       }
+
+}
+  function sendText() { // Função para enviar o texto (FAZ OUTRA VERIFICAÇÃO)
+    
+    const text = document.getElementById("text");
+    const total = text.value.length;
+
+    if (total < 5 || total > 100)  {
+       alert("Erro: número de caracteres inválido. Deve ser entre 5 e 100.");
+    } else  {
+        alert("Texto enviado com sucesso!");
+    }
+    
+ 
+  
+
+}
+
+
+
+        
+    </script>
+  </body>
+</html>
